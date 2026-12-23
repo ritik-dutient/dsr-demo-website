@@ -21,28 +21,23 @@
   const DATA_SUBJECT_CATEGORIES = [
     {
       value: 'Customers',
-      label: 'Customer',
-      desc: 'online orders, pre-order, Click & Collect, in-store purchases',
+      label: 'Shopper / Customer',
+      desc: 'online orders, checkout history, shipping addresses & returns',
     },
     {
       value: 'Website users',
-      label: 'Website or app user',
-      desc: 'browsed or created an account',
+      label: 'Registered User / Visitor',
+      desc: 'browsed the storefront, created a wishlist or subscribed to updates',
     },
     {
       value: 'Loyalty member',
-      label: 'Loyalty member',
-      desc: 'member of the rewards programme',
-    },
-    {
-      value: 'Lost & Found claimant',
-      label: 'Lost & Found claimant',
-      desc: 'reported or claimed a lost item',
+      label: 'Rewards / VIP Member',
+      desc: 'member of the rewards, points or gift card programme',
     },
     {
       value: 'Employees',
-      label: 'Employee or former employee',
-      desc: 'staff of {company}',
+      label: 'Employee or Applicant',
+      desc: 'current or former staff at {company}',
     },
   ];
 

@@ -3,75 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Rights Demo Portal · Dutro</title>
+<title>Northstar Market · Online Storefront &amp; Privacy Portal</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="dsr.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
-body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1f2937;background:#ffffff}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#111827;background:#ffffff}
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit}
-:root{--bp:#1f3b73;--bs:#0f172a;--bpt:#eef2f9;--sbh:#162b54}
+:root{--bp:#1f3b73;--bs:#0f172a;--bpt:#eef2f9;--ac:#d97706}
+
+/* Announcement strip */
+.store-promo{background:var(--bs);color:#f8fafc;font-size:11.5px;font-weight:600;padding:7px 40px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.store-promo a{color:#fde68a;text-decoration:none;cursor:pointer;font-weight:700}
+.store-promo a:hover{text-decoration:underline}
 
 /* Header & Navigation */
-.ddf-head{display:flex;align-items:center;padding:14px 40px;gap:32px;border-bottom:1px solid #e5e7eb;background:#ffffff}
-.ddf-logo{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
-.ddf-emblem{width:38px;height:38px;background:var(--bp);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:17px;font-weight:800;box-shadow:0 2px 6px rgba(15,23,42,.15)}
+.ddf-head{display:flex;align-items:center;padding:14px 40px;gap:28px;border-bottom:1px solid #e5e7eb;background:#ffffff;position:sticky;top:0;z-index:20}
+.ddf-logo{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;flex-shrink:0}
+.ddf-emblem{width:40px;height:40px;background:var(--bp);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:17px;font-weight:800;box-shadow:0 3px 10px rgba(15,23,42,.15)}
 .ddf-word{line-height:1.15}
-.ddf-word b{display:block;color:#111827;font-size:14.5px;letter-spacing:-.01em;font-weight:800}
+.ddf-word b{display:block;color:#111827;font-size:15px;letter-spacing:-.015em;font-weight:800}
 .ddf-word span{display:block;color:#6b7280;font-size:11px;font-weight:600;letter-spacing:.04em;margin-top:2px;text-transform:uppercase}
-.ddf-search{flex:1;max-width:520px;display:flex;align-items:center;border:1px solid #d1d5db;border-radius:8px;padding:0 6px 0 14px;height:38px;color:#6b7280;font-size:13px;background:#f9fafb}
-.ddf-search .go{margin-left:auto;width:28px;height:28px;border-radius:6px;background:var(--bp);display:flex;align-items:center;justify-content:center}
-.ddf-icons{margin-left:auto;display:flex;gap:24px}
-.ddf-icons>div{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:600;color:#374151;gap:4px;cursor:pointer;position:relative}
-.ddf-acct-menu{position:absolute;top:44px;right:-12px;background:#ffffff;border:1px solid #e5e7eb;box-shadow:0 12px 28px rgba(15,23,42,.12);width:236px;z-index:30;display:none;text-align:left;border-radius:8px;overflow:hidden}
+.ddf-search{flex:1;max-width:460px;display:flex;align-items:center;border:1px solid #d1d5db;border-radius:999px;padding:0 6px 0 16px;height:40px;background:#f9fafb;gap:8px}
+.ddf-search input{border:0;background:transparent;outline:0;flex:1;font-size:13px;color:#111827}
+.ddf-search input::placeholder{color:#6b7280}
+.ddf-search .go{width:30px;height:30px;border-radius:50%;background:var(--bp);display:flex;align-items:center;justify-content:center;border:0;flex-shrink:0}
+.ddf-icons{margin-left:auto;display:flex;gap:22px;align-items:center}
+.ddf-icons>div{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:600;color:#374151;gap:3px;cursor:pointer;position:relative;white-space:nowrap}
+.ddf-icons>div:hover{color:var(--bp)}
+.bag-pill{position:relative}
+.bag-count{position:absolute;top:-5px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--bp);color:#ffffff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ddf-acct-menu{position:absolute;top:44px;right:-8px;background:#ffffff;border:1px solid #e5e7eb;box-shadow:0 14px 32px rgba(15,23,42,.14);width:242px;z-index:30;display:none;text-align:left;border-radius:10px;overflow:hidden}
 .ddf-acct-menu.open{display:block}
 .ddf-acct-menu a{display:block;padding:10px 16px;font-size:13px;color:#1f2937;text-decoration:none;border-bottom:1px solid #f3f4f6;cursor:pointer;font-weight:500}
 .ddf-acct-menu a:hover{background:var(--bpt);color:var(--bp)}
 .ddf-acct-menu a.new::after{content:"PORTAL";font-size:9px;background:var(--bp);color:#ffffff;padding:1px 6px;border-radius:999px;margin-left:8px;font-weight:700}
-.ddf-nav{display:flex;align-items:center;border-bottom:1px solid #e5e7eb;height:44px;padding:0 40px;font-size:12.5px;font-weight:600;color:#4b5563;background:#f9fafb}
-.ddf-nav .links{display:flex;gap:32px;flex:1}
-.ddf-nav .links span{cursor:pointer}
-.ddf-nav .links span:hover{color:var(--bp)}
-.ddf-cc{background:var(--bp);color:#ffffff;height:30px;display:flex;align-items:center;padding:0 14px;font-size:11.5px;border-radius:6px;font-weight:600;cursor:pointer}
+
+.ddf-nav{display:flex;align-items:center;border-bottom:1px solid #e5e7eb;height:46px;padding:0 40px;font-size:12.5px;font-weight:600;color:#4b5563;background:#ffffff}
+.ddf-nav .links{display:flex;gap:28px;flex:1}
+.ddf-nav .links span{cursor:pointer;padding:4px 0;border-bottom:2px solid transparent}
+.ddf-nav .links span:hover,.ddf-nav .links span.on{color:var(--bp);border-bottom-color:var(--bp)}
+.ddf-cc{background:var(--bp);color:#ffffff;height:32px;display:flex;align-items:center;padding:0 14px;font-size:11.5px;border-radius:999px;font-weight:700;cursor:pointer;gap:6px}
 
 /* Storefront Home */
 .ddf-crumb{padding:14px 40px 4px;font-size:12px;color:#6b7280}
 .ddf-crumb a{color:#4b5563;cursor:pointer;text-decoration:none}
 .ddf-crumb a:hover{text-decoration:underline;color:var(--bp)}
-.c-home-hero{background:linear-gradient(125deg,var(--bs) 0%,var(--bp) 100%);color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:28px;position:relative;overflow:hidden;padding:38px 40px}
+
+.c-home-hero{background:linear-gradient(125deg,var(--bs) 0%,var(--bp) 62%,#334155 100%);color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;overflow:hidden;padding:42px 40px}
+.c-home-hero::after{content:"";position:absolute;right:-90px;top:-90px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%);pointer-events:none}
 .c-hero-copy{max-width:480px;position:relative;z-index:1}
-.c-hero-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e5e7eb;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:999px;margin-bottom:12px}
-.c-home-hero h1{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}
-.c-home-hero p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.88);margin-bottom:18px}
-.c-hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-.c-hero-btn{background:#ffffff;color:var(--bp);border:0;border-radius:6px;padding:10px 18px;font-size:13px;font-weight:700}
-.c-hero-btn-o{background:transparent;color:#ffffff;border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:10px 18px;font-size:13px;font-weight:600}
-.c-hero-cards{display:grid;grid-template-columns:repeat(2,170px);gap:12px;position:relative;z-index:1}
-.c-stat{background:rgba(255,255,255,.97);border-radius:8px;padding:14px 16px;color:#111827;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.c-hero-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fde68a;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.c-home-hero h1{font-size:34px;font-weight:800;line-height:1.12;letter-spacing:-.025em;margin-bottom:12px}
+.c-home-hero p{font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.9);margin-bottom:20px}
+.c-hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.c-hero-btn{background:#ffffff;color:var(--bp);border:0;border-radius:8px;padding:11px 20px;font-size:13px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.c-hero-btn-o{background:rgba(255,255,255,.1);color:#ffffff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:11px 20px;font-size:13px;font-weight:600}
+.c-hero-cards{display:grid;grid-template-columns:repeat(2,186px);gap:14px;position:relative;z-index:1}
+.c-stat{background:rgba(255,255,255,.97);border-radius:10px;padding:15px 16px;color:#111827;box-shadow:0 12px 26px rgba(0,0,0,.2)}
 .c-stat .k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--bp);margin-bottom:4px}
 .c-stat .v{font-size:17px;font-weight:800;color:#111827}
-.c-stat small{display:block;font-size:11px;color:#6b7280;margin-top:3px;line-height:1.35}
+.c-stat small{display:block;font-size:11.5px;color:#4b5563;margin-top:4px;line-height:1.4}
 
-.c-section{padding:28px 40px 0}
-.c-section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
-.c-section-head h2{font-size:17px;font-weight:700;color:#111827;letter-spacing:-.01em}
-.c-section-head span{font-size:12px;font-weight:600;color:var(--bp);cursor:pointer}
-.c-featured{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.c-item{border:1px solid #e5e7eb;border-radius:8px;padding:18px;background:#ffffff;display:flex;flex-direction:column;gap:8px;transition:border-color .15s ease,box-shadow .15s ease}
-.c-item:hover{border-color:var(--bp);box-shadow:0 6px 18px rgba(15,23,42,.06)}
-.c-item .i-tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bp)}
-.c-item .i-name{font-size:14.5px;font-weight:700;color:#111827;line-height:1.35}
-.c-item .i-meta{font-size:12.5px;color:#4b5563;line-height:1.55}
-.c-item .i-act{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:600;color:var(--bp);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.c-section{padding:30px 40px 0}
+.c-section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.c-section-head h2{font-size:19px;font-weight:800;color:#111827;letter-spacing:-.015em}
+.c-section-head span{font-size:12.5px;font-weight:600;color:var(--bp);cursor:pointer}
 
-.c-trust{margin:26px 40px 8px;padding:16px 20px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-size:12.5px;color:#4b5563}
-.c-trust div strong{display:block;color:#111827;font-size:13px;margin-bottom:3px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat-card{border-radius:12px;padding:18px;color:#ffffff;min-height:122px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease;box-shadow:0 6px 18px rgba(15,23,42,.09)}
+.cat-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(15,23,42,.15)}
+.cat-card small{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.88}
+.cat-card strong{font-size:16px;font-weight:800;line-height:1.25}
+.cat-card span{font-size:12px;font-weight:600;opacity:.92}
+
+.filter-pills{display:flex;gap:8px;flex-wrap:wrap}
+.filter-pill{border:1px solid #d1d5db;background:#ffffff;color:#374151;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600}
+.filter-pill.on,.filter-pill:hover{background:var(--bp);border-color:var(--bp);color:#ffffff}
+
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prod-card{border:1px solid #e5e7eb;border-radius:12px;background:#ffffff;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s ease,box-shadow .15s ease}
+.prod-card:hover{border-color:var(--bp);box-shadow:0 10px 24px rgba(15,23,42,.08)}
+.prod-thumb{height:142px;display:flex;align-items:center;justify-content:center;font-size:38px;position:relative}
+.prod-badge{position:absolute;top:10px;left:10px;background:#111827;color:#ffffff;font-size:10px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+.prod-body{padding:15px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod-cat{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bp)}
+.prod-name{font-size:14.5px;font-weight:700;color:#111827;line-height:1.35}
+.prod-desc{font-size:12px;color:#4b5563;line-height:1.45}
+.prod-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prod-price{font-size:15px;font-weight:800;color:#111827}
+.prod-btn{background:var(--bp);color:#ffffff;border:0;border-radius:7px;padding:7px 12px;font-size:12px;font-weight:700}
+
+.c-trust{margin:28px 40px 8px;padding:18px 22px;border:1px solid #e5e7eb;border-radius:12px;background:#f9fafb;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;font-size:12.5px;color:#4b5563}
+.c-trust div strong{display:block;color:#111827;font-size:13.5px;margin-bottom:4px}
 
 /* Account & DSR Layout */
 .ddf-acct{display:grid;grid-template-columns:250px 1fr;gap:32px;padding:12px 40px 48px}
-.ddf-side{border:1px solid #e5e7eb;border-radius:8px;align-self:start;background:#ffffff;overflow:hidden}
+.ddf-side{border:1px solid #e5e7eb;border-radius:10px;align-self:start;background:#ffffff;overflow:hidden}
 .ddf-side .who{padding:16px;border-bottom:1px solid #e5e7eb;font-size:12.5px;color:#6b7280;background:#f9fafb}
 .ddf-side .who b{display:block;font-size:14px;color:#111827;margin-bottom:2px}
 .ddf-side a{display:block;padding:11px 16px;font-size:13px;color:#374151;border-left:3px solid transparent;cursor:pointer;text-decoration:none;font-weight:500}
@@ -82,7 +112,7 @@ input,select,textarea{font-family:inherit}
 .ddf-sub{font-size:13.5px;color:#4b5563;line-height:1.6;max-width:720px}
 
 /* Footer */
-.ddf-foot{background:#f9fafb;border-top:1px solid #e5e7eb;padding:34px 40px 22px;font-size:12.5px;margin-top:28px}
+.ddf-foot{background:#f9fafb;border-top:1px solid #e5e7eb;padding:34px 40px 22px;font-size:12.5px;margin-top:32px}
 .ddf-foot .cols{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:24px}
 .ddf-foot h5{font-size:11.5px;font-weight:700;letter-spacing:.06em;margin-bottom:12px;color:#111827;text-transform:uppercase}
 .ddf-foot a{display:block;color:#4b5563;text-decoration:none;margin-bottom:8px;cursor:pointer}
@@ -93,7 +123,7 @@ input,select,textarea{font-family:inherit}
 /* Modal & Toasts */
 .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.48);z-index:300;display:none;align-items:center;justify-content:center}
 .modal-bg.open{display:flex}
-.modal{background:#ffffff;border-radius:10px;width:640px;max-width:94vw;max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal{background:#ffffff;border-radius:12px;width:640px;max-width:94vw;max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .modal .mh{padding:18px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:12px}
 .modal .mh h3{font-size:17px}
 .modal .mh .x{margin-left:auto;border:0;background:none;font-size:22px;color:#6b7280}
@@ -104,20 +134,23 @@ input,select,textarea{font-family:inherit}
 .modal .mb table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
 .modal .mb td,.modal .mb th{border:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}
 #toasts{position:fixed;bottom:18px;right:18px;z-index:400;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-.toast{background:#111827;color:#ffffff;font-size:12.5px;padding:11px 14px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:380px;display:flex;gap:10px;align-items:center;animation:tin .25s ease}
+.toast{background:#111827;color:#ffffff;font-size:12.5px;padding:11px 14px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:380px;display:flex;gap:10px;align-items:center;animation:tin .25s ease}
 .toast.ddf{background:#ffffff;color:#111827;border-left:4px solid #15803d}
 @keyframes tin{from{transform:translateY(10px);opacity:0}}
 
-@media (max-width: 900px) {
-  .ddf-head,.ddf-nav,.ddf-crumb,.ddf-acct,.ddf-foot,.c-section{padding-left:16px;padding-right:16px}
+@media (max-width: 960px) {
+  .store-promo,.ddf-head,.ddf-nav,.ddf-crumb,.ddf-acct,.ddf-foot,.c-section{padding-left:16px;padding-right:16px}
   .ddf-search,.ddf-nav{display:none}
   .c-home-hero{flex-direction:column;align-items:stretch;padding:24px 16px}
   .c-hero-copy{max-width:none}
   .c-hero-cards{grid-template-columns:1fr 1fr}
-  .c-featured{grid-template-columns:1fr}
+  .cat-grid,.prod-grid{grid-template-columns:repeat(2,1fr)}
   .c-trust{margin:20px 16px 4px;grid-template-columns:1fr}
   .ddf-acct{grid-template-columns:1fr;gap:20px}
   .ddf-foot .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 560px) {
+  .cat-grid,.prod-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -138,13 +171,28 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
 }[c]));
 
 const ICON = {
-  user: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.5"/><path d="M5.5 18.5c1.6-2.5 4-3.5 6.5-3.5s4.9 1 6.5 3.5"/></svg>',
-  shield: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg>',
+  user: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.5"/><path d="M5.5 18.5c1.6-2.5 4-3.5 6.5-3.5s4.9 1 6.5 3.5"/></svg>',
+  shield: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg>',
+  bag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.7"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
   search: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
 };
 
+const STORE_PRODUCTS = [
+  { id: 'sku-1', cat: 'Audio & Tech', badge: 'Bestseller', emoji: '🎧', bg: '#eff6ff', name: 'Studio ANC Wireless Headphones', desc: '40-hour battery, spatial audio & multi-device Bluetooth pairing.', price: '$249' },
+  { id: 'sku-2', cat: 'Apparel', badge: 'New Drop', emoji: '🧥', bg: '#fef3c7', name: 'All-Weather Merino Overshirt', desc: 'Breathable woven merino blend tailored for work and travel.', price: '$138' },
+  { id: 'sku-3', cat: 'Home & Workspace', badge: 'Top Rated', emoji: '💡', bg: '#ecfdf5', name: 'Minimalist LED Task Lamp', desc: 'Stepless warmth tuning with anodized aluminum arm & USB-C port.', price: '$112' },
+  { id: 'sku-4', cat: 'Lifestyle', badge: 'Limited', emoji: '🎒', bg: '#f3e8ff', name: 'Everyday Commuter Pack 22L', desc: 'Water-resistant recycled canvas with padded 16-inch laptop sleeve.', price: '$165' },
+  { id: 'sku-5', cat: 'Audio & Tech', badge: 'Popular', emoji: '⌨️', bg: '#e0f2fe', name: 'Low-Profile Mechanical Keyboard', desc: 'Tactile quiet switches, hot-swappable keycaps & wireless mode.', price: '$149' },
+  { id: 'sku-6', cat: 'Home & Workspace', badge: 'Studio Pick', emoji: '☕', bg: '#fff1f2', name: 'Precision Pour-Over Kettle', desc: 'Variable temperature control base with matte stainless spout.', price: '$95' },
+  { id: 'sku-7', cat: 'Apparel', badge: 'Core', emoji: '👟', bg: '#f0fdf4', name: 'Cloudknit Everyday Sneakers', desc: 'Lightweight knit upper with cushioned recycled rubber sole.', price: '$128' },
+  { id: 'sku-8', cat: 'Lifestyle', badge: 'Save 15%', emoji: '🧴', bg: '#fef9c3', name: 'Botanical Daily Skincare Kit', desc: 'Clean cleanser, barrier moisturizer & broad-spectrum SPF.', price: '$74' },
+];
+
 const state = {
   route: 'home',
+  category: 'All',
+  searchQuery: '',
+  bagCount: 2,
 };
 
 function toast(html, cls = '', ms = 4200) {
@@ -186,7 +234,9 @@ function getBrand() {
 function getCompanyName() {
   const B = getBrand();
   const d = getDsr();
-  return (B && B.name) || (d && d.getCompanyName && d.getCompanyName()) || 'Demo Organization';
+  const raw = (B && B.name) || (d && d.getCompanyName && d.getCompanyName()) || '';
+  if (!raw || /^demo portal$/i.test(raw)) return 'Northstar Market';
+  return raw;
 }
 
 function getRightsTitle() {
@@ -202,22 +252,30 @@ function portalHeader() {
   const heroBanner = d && d.renderBannerZone ? d.renderBannerZone('hero', state.route) : '';
   const priStyle = B && B.primary ? ` style="background:${esc(B.primary)}"` : '';
   const companyName = getCompanyName();
-  const logoChar = (B && B.logo) || esc(companyName.slice(0, 1).toUpperCase() || 'D');
-  const brandTag = (B && B.tag) || 'Customer & Employee Trust';
+  const logoChar = (B && B.logo) || esc(companyName.slice(0, 1).toUpperCase() || 'N');
+  const brandTag = (B && B.tag) || 'Online Storefront & Rewards';
   const rightsTitle = esc(getRightsTitle());
 
-  return `${topBanner}<div class="ddf-head">
+  return `${topBanner}<div class="store-promo">
+    <span>Free express shipping on orders over \$75 · 30-day returns across all collections</span>
+    <a data-go="dsr-rights">${rightsTitle} →</a>
+  </div>
+  <div class="ddf-head">
     <div class="ddf-logo" data-go="home">
       <div class="ddf-emblem"${priStyle}>${esc(logoChar)}</div>
       <div class="ddf-word"><b>${esc(companyName)}</b><span>${esc(brandTag)}</span></div>
     </div>
-    <div class="ddf-search">Search products, services &amp; help topics...<span class="go">${ICON.search}</span></div>
+    <form class="ddf-search" id="storeSearchForm">
+      <input id="storeSearchInput" type="search" placeholder="Search headphones, apparel, lamps, skincare..." value="${esc(state.searchQuery)}" />
+      <button type="submit" class="go" aria-label="Search">${ICON.search}</button>
+    </form>
     <div class="ddf-icons">
+      <div id="bagBtn" class="bag-pill">${ICON.bag}<span class="bag-count">${state.bagCount}</span>Bag</div>
       <div data-go="dsr-rights">${ICON.shield}Privacy Rights</div>
       <div id="acctBtn">${ICON.user}Account
         <div class="ddf-acct-menu" id="acctMenu">
-          <a>Profile &amp; Preferences</a>
-          <a>Activity &amp; Subscriptions</a>
+          <a>Orders &amp; Delivery</a>
+          <a>Saved Items &amp; Rewards</a>
           <a class="new" data-go="dsr-rights">${rightsTitle}</a>
           <a data-go="dsr-requests">My privacy requests</a>
         </div>
@@ -226,14 +284,24 @@ function portalHeader() {
   </div>
   <div class="ddf-nav">
     <div class="links">
-      <span data-go="home">Home</span>
-      <span>Products</span>
-      <span>Solutions</span>
-      <span data-go="dsr-rights">Privacy Centre</span>
-      <span data-go="dsr-requests">Track Requests</span>
+      <span class="${state.route === 'home' && state.category === 'All' ? 'on' : ''}" data-cat="All">Shop All</span>
+      <span class="${state.route === 'home' && state.category === 'Audio & Tech' ? 'on' : ''}" data-cat="Audio & Tech">Audio &amp; Tech</span>
+      <span class="${state.route === 'home' && state.category === 'Apparel' ? 'on' : ''}" data-cat="Apparel">Apparel</span>
+      <span class="${state.route === 'home' && state.category === 'Home & Workspace' ? 'on' : ''}" data-cat="Home & Workspace">Home &amp; Workspace</span>
+      <span class="${state.route === 'home' && state.category === 'Lifestyle' ? 'on' : ''}" data-cat="Lifestyle">Lifestyle</span>
+      <span class="${state.route === 'dsr-requests' ? 'on' : ''}" data-go="dsr-requests">Track Requests</span>
     </div>
-    <div class="ddf-cc" data-go="dsr-rights">Exercise Privacy Rights</div>
+    <div class="ddf-cc" data-go="dsr-rights">${rightsTitle}</div>
   </div>${langBar}${heroBanner}`;
+}
+
+function filteredProducts() {
+  const q = state.searchQuery.trim().toLowerCase();
+  return STORE_PRODUCTS.filter((p) => {
+    if (state.category !== 'All' && p.cat !== state.category) return false;
+    if (!q) return true;
+    return `${p.name} ${p.cat} ${p.desc}`.toLowerCase().includes(q);
+  });
 }
 
 function portalHome() {
@@ -241,54 +309,79 @@ function portalHome() {
   const floatingBanner = d && d.renderBannerZone ? d.renderBannerZone('floating', state.route) : '';
   const companyName = esc(getCompanyName());
   const rightsTitle = esc(getRightsTitle());
+  const items = filteredProducts();
+  const categories = ['All', 'Audio & Tech', 'Apparel', 'Home & Workspace', 'Lifestyle'];
 
   return `${floatingBanner}<section class="c-home-hero">
     <div class="c-hero-copy">
-      <div class="c-hero-pill">${companyName} · Trust &amp; Services</div>
-      <h1>Simple, transparent control over your personal data</h1>
-      <p>Browse ${companyName} services, manage communication preferences, or exercise your Data Principal rights under the Digital Personal Data Protection Act.</p>
+      <div class="c-hero-pill">${companyName} · Seasonal Collection</div>
+      <h1>Curated essentials designed for everyday living</h1>
+      <p>Shop ${companyName} bestsellers with transparent order tracking, flexible returns, and built-in customer privacy controls powered by Dutro.</p>
       <div class="c-hero-actions">
-        <button type="button" class="c-hero-btn" data-go="dsr-rights">${rightsTitle}</button>
-        <button type="button" class="c-hero-btn-o" data-go="dsr-requests">Track a Request</button>
+        <button type="button" class="c-hero-btn" id="heroShopBtn">Browse Bestsellers</button>
+        <button type="button" class="c-hero-btn-o" data-go="dsr-rights">${rightsTitle}</button>
+        <button type="button" class="c-hero-btn-o" data-go="dsr-requests">Track Privacy Request</button>
       </div>
     </div>
     <div class="c-hero-cards">
-      <div class="c-stat"><div class="k">Section 11</div><div class="v">Data Access</div><small>Request a summary of personal data &amp; processing activities.</small></div>
-      <div class="c-stat"><div class="k">Section 12</div><div class="v">Correction</div><small>Update or fix inaccurate personal details.</small></div>
-      <div class="c-stat"><div class="k">Section 12</div><div class="v">Erasure</div><small>Request deletion when data is no longer needed.</small></div>
-      <div class="c-stat"><div class="k">Live Sync</div><div class="v">Dutro Connected</div><small>Branding, forms &amp; SLAs reflect published settings.</small></div>
+      <div class="c-stat"><div class="k">Fast Dispatch</div><div class="v">24-Hr Ship</div><small>Same-day fulfillment on verified in-stock orders.</small></div>
+      <div class="c-stat"><div class="k">Easy Returns</div><div class="v">30 Days</div><small>Instant pickup &amp; exchange across all collections.</small></div>
+      <div class="c-stat"><div class="k">Member Perks</div><div class="v">Rewards</div><small>Earn points on every checkout and gift order.</small></div>
+      <div class="c-stat"><div class="k">Privacy Ready</div><div class="v">DPDP Live</div><small>Branding, banners &amp; SLAs synced live from Dutro.</small></div>
     </div>
   </section>
+
   <section class="c-section">
     <div class="c-section-head">
-      <h2>Account &amp; Privacy Services</h2>
-      <span data-go="dsr-rights">Open ${rightsTitle} →</span>
+      <h2>Shop by Department</h2>
+      <span data-cat="All">View all products →</span>
     </div>
-    <div class="c-featured">
-      <article class="c-item">
-        <div class="i-tag">Transparency</div>
-        <div class="i-name">Personal Data Summary</div>
-        <div class="i-meta">Review categories of data processed across customer accounts, support tickets, and linked systems.</div>
-        <span class="i-act" data-go="dsr-rights">Request access →</span>
-      </article>
-      <article class="c-item">
-        <div class="i-tag">Accuracy &amp; Control</div>
-        <div class="i-name">Update &amp; Erasure Portal</div>
-        <div class="i-meta">Submit correction or erasure requests with customized intake fields configured by ${companyName}’s privacy office.</div>
-        <span class="i-act" data-go="dsr-rights">Manage my data →</span>
-      </article>
-      <article class="c-item">
-        <div class="i-tag">Real-Time Tracking</div>
-        <div class="i-name">Request Status &amp; Replies</div>
-        <div class="i-meta">Track statutory response deadlines, reply to clarification prompts, and view disclosures securely.</div>
-        <span class="i-act" data-go="dsr-requests">View my requests →</span>
-      </article>
+    <div class="cat-grid">
+      <div class="cat-card" data-cat="Audio & Tech" style="background:linear-gradient(135deg,#1e3a8a,#2563eb)">
+        <small>Department</small><strong>Audio &amp; Tech</strong><span>Headphones, keyboards &amp; gear →</span>
+      </div>
+      <div class="cat-card" data-cat="Apparel" style="background:linear-gradient(135deg,#7c2d12,#d97706)">
+        <small>Department</small><strong>Apparel</strong><span>Merino layers &amp; everyday sneakers →</span>
+      </div>
+      <div class="cat-card" data-cat="Home & Workspace" style="background:linear-gradient(135deg,#064e3b,#059669)">
+        <small>Department</small><strong>Home &amp; Workspace</strong><span>Lighting, desk tools &amp; kitchenware →</span>
+      </div>
+      <div class="cat-card" data-cat="Lifestyle" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">
+        <small>Department</small><strong>Lifestyle</strong><span>Commuter packs &amp; daily skincare →</span>
+      </div>
     </div>
   </section>
+
+  <section class="c-section" id="catalogSection">
+    <div class="c-section-head">
+      <h2>Featured Bestsellers (${items.length})</h2>
+      <div class="filter-pills">
+        ${categories.map((cat) => `<button type="button" class="filter-pill ${state.category === cat ? 'on' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>`).join('')}
+      </div>
+    </div>
+    ${items.length === 0
+      ? `<div style="border:1px solid #e5e7eb;border-radius:10px;padding:28px;text-align:center;color:#4b5563">No products matched “${esc(state.searchQuery)}”. <button type="button" class="filter-pill on" id="clearCatalogFilters" style="margin-left:8px">Reset filters</button></div>`
+      : `<div class="prod-grid">${items.map((p) => `<article class="prod-card">
+          <div class="prod-thumb" style="background:${p.bg}">
+            <span class="prod-badge">${esc(p.badge)}</span>
+            <span>${p.emoji}</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-cat">${esc(p.cat)}</div>
+            <div class="prod-name">${esc(p.name)}</div>
+            <div class="prod-desc">${esc(p.desc)}</div>
+            <div class="prod-foot">
+              <span class="prod-price">${esc(p.price)}</span>
+              <button type="button" class="prod-btn" data-add-bag="${esc(p.name)}">Add to bag</button>
+            </div>
+          </div>
+        </article>`).join('')}</div>`}
+  </section>
+
   <section class="c-trust">
-    <div><strong>Verified Identity Flow</strong>Authenticated session and OTP verification protect personal disclosures.</div>
-    <div><strong>Dynamic Portal Customization</strong>Changes published in Dutro appear automatically on this site.</div>
-    <div><strong>Clear Statutory Timelines</strong>Every request tracks SLA and reminder milestones configured for ${companyName}.</div>
+    <div><strong>Verified Account Security</strong>Protected checkout, OTP-verified sign-in, and secure request tracking.</div>
+    <div><strong>Live Privacy Customization</strong>Any branding, banner, or intake update published in Dutro shows immediately here.</div>
+    <div><strong>Full Data Principal Rights</strong>Submit access, correction, or erasure requests for ${companyName} anytime.</div>
   </section>`;
 }
 
@@ -302,18 +395,18 @@ function portalFooter() {
     : '';
   return `${floatingBanner}<div class="ddf-foot">
     <div class="cols">
-      <div><h5>Platform</h5><a data-go="home">Overview</a><a>Services</a><a>Account</a></div>
-      <div><h5>Documentation</h5><a>Privacy Policy</a><a>Terms of Use</a><a>Security</a></div>
-      <div><h5>Support</h5><a>Help Centre</a><a>Contact Support</a></div>
+      <div><h5>Shop</h5><a data-cat="All">All Bestsellers</a><a data-cat="Audio & Tech">Audio &amp; Tech</a><a data-cat="Apparel">Apparel</a></div>
+      <div><h5>Customer Care</h5><a>Order Tracking</a><a>30-Day Returns</a><a>Shipping &amp; Delivery</a></div>
+      <div><h5>Legal</h5><a>Privacy Notice</a><a>Terms of Sale</a><a>Cookie Settings</a></div>
       <div>
         <h5>Privacy Rights</h5>
-        <a class="hl" data-go="dsr-rights">Exercise your rights</a>
+        <a class="hl" data-go="dsr-rights">${esc(getRightsTitle())}</a>
         <a data-go="dsr-requests">Track my requests</a>
         <p style="font-size:11px;color:#6b7280;margin-top:8px;line-height:1.5">${sup}</p>
       </div>
     </div>
     <div class="legal">
-      <span>${companyName} · Connected Demo Website</span>
+      <span>${companyName} · E-Commerce Demo Storefront</span>
       <span>Data Principal Rights powered by Dutro</span>
     </div>
   </div>`;
@@ -323,7 +416,7 @@ function renderApp() {
   const B = getBrand();
   if (B && B.primary) document.documentElement.style.setProperty('--bp', B.primary);
   if (B && B.secondary) document.documentElement.style.setProperty('--bs', B.secondary);
-  document.title = `${getCompanyName()} · Privacy Rights Portal`;
+  document.title = `${getCompanyName()} · ${getRightsTitle()}`;
 
   const root = document.getElementById('portalRoot');
   const d = getDsr();
@@ -340,6 +433,68 @@ function renderApp() {
       goRoute(el.dataset.go);
     };
   });
+
+  root.querySelectorAll('[data-cat]').forEach((el) => {
+    el.onclick = (e) => {
+      e.stopPropagation();
+      state.category = el.dataset.cat || 'All';
+      if (state.route !== 'home') {
+        goRoute('home');
+      } else {
+        renderApp();
+        const catEl = document.getElementById('catalogSection');
+        if (catEl) catEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+  });
+
+  root.querySelectorAll('[data-add-bag]').forEach((btn) => {
+    btn.onclick = () => {
+      state.bagCount += 1;
+      toast(`Added <strong>${esc(btn.dataset.addBag)}</strong> to your bag`, 'ddf');
+      renderApp();
+    };
+  });
+
+  const heroShopBtn = document.getElementById('heroShopBtn');
+  if (heroShopBtn) {
+    heroShopBtn.onclick = () => {
+      const catEl = document.getElementById('catalogSection');
+      if (catEl) catEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
+
+  const clearFiltersBtn = document.getElementById('clearCatalogFilters');
+  if (clearFiltersBtn) {
+    clearFiltersBtn.onclick = () => {
+      state.category = 'All';
+      state.searchQuery = '';
+      renderApp();
+    };
+  }
+
+  const searchForm = document.getElementById('storeSearchForm');
+  const searchInput = document.getElementById('storeSearchInput');
+  if (searchForm && searchInput) {
+    searchForm.onsubmit = (e) => {
+      e.preventDefault();
+      state.searchQuery = searchInput.value || '';
+      if (state.route !== 'home') {
+        goRoute('home');
+      } else {
+        renderApp();
+        const catEl = document.getElementById('catalogSection');
+        if (catEl) catEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+  }
+
+  const bagBtn = document.getElementById('bagBtn');
+  if (bagBtn) {
+    bagBtn.onclick = () => {
+      toast(`Shopping bag has ${state.bagCount} item${state.bagCount === 1 ? '' : 's'} · Demo checkout storefront`, 'ddf');
+    };
+  }
 
   const acctBtn = document.getElementById('acctBtn');
   const acctMenu = document.getElementById('acctMenu');
