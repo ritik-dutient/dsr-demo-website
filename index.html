@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Rights Demo Portal · Dutro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dsr.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1f2937;background:#ffffff}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+:root{--bp:#1f3b73;--bs:#0f172a;--bpt:#eef2f9;--sbh:#162b54}
+
+/* Header & Navigation */
+.ddf-head{display:flex;align-items:center;padding:14px 40px;gap:32px;border-bottom:1px solid #e5e7eb;background:#ffffff}
+.ddf-logo{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.ddf-emblem{width:38px;height:38px;background:var(--bp);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:17px;font-weight:800;box-shadow:0 2px 6px rgba(15,23,42,.15)}
+.ddf-word{line-height:1.15}
+.ddf-word b{display:block;color:#111827;font-size:14.5px;letter-spacing:-.01em;font-weight:800}
+.ddf-word span{display:block;color:#6b7280;font-size:11px;font-weight:600;letter-spacing:.04em;margin-top:2px;text-transform:uppercase}
+.ddf-search{flex:1;max-width:520px;display:flex;align-items:center;border:1px solid #d1d5db;border-radius:8px;padding:0 6px 0 14px;height:38px;color:#6b7280;font-size:13px;background:#f9fafb}
+.ddf-search .go{margin-left:auto;width:28px;height:28px;border-radius:6px;background:var(--bp);display:flex;align-items:center;justify-content:center}
+.ddf-icons{margin-left:auto;display:flex;gap:24px}
+.ddf-icons>div{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:600;color:#374151;gap:4px;cursor:pointer;position:relative}
+.ddf-acct-menu{position:absolute;top:44px;right:-12px;background:#ffffff;border:1px solid #e5e7eb;box-shadow:0 12px 28px rgba(15,23,42,.12);width:236px;z-index:30;display:none;text-align:left;border-radius:8px;overflow:hidden}
+.ddf-acct-menu.open{display:block}
+.ddf-acct-menu a{display:block;padding:10px 16px;font-size:13px;color:#1f2937;text-decoration:none;border-bottom:1px solid #f3f4f6;cursor:pointer;font-weight:500}
+.ddf-acct-menu a:hover{background:var(--bpt);color:var(--bp)}
+.ddf-acct-menu a.new::after{content:"PORTAL";font-size:9px;background:var(--bp);color:#ffffff;padding:1px 6px;border-radius:999px;margin-left:8px;font-weight:700}
+.ddf-nav{display:flex;align-items:center;border-bottom:1px solid #e5e7eb;height:44px;padding:0 40px;font-size:12.5px;font-weight:600;color:#4b5563;background:#f9fafb}
+.ddf-nav .links{display:flex;gap:32px;flex:1}
+.ddf-nav .links span{cursor:pointer}
+.ddf-nav .links span:hover{color:var(--bp)}
+.ddf-cc{background:var(--bp);color:#ffffff;height:30px;display:flex;align-items:center;padding:0 14px;font-size:11.5px;border-radius:6px;font-weight:600;cursor:pointer}
+
+/* Storefront Home */
+.ddf-crumb{padding:14px 40px 4px;font-size:12px;color:#6b7280}
+.ddf-crumb a{color:#4b5563;cursor:pointer;text-decoration:none}
+.ddf-crumb a:hover{text-decoration:underline;color:var(--bp)}
+.c-home-hero{background:linear-gradient(125deg,var(--bs) 0%,var(--bp) 100%);color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:28px;position:relative;overflow:hidden;padding:38px 40px}
+.c-hero-copy{max-width:480px;position:relative;z-index:1}
+.c-hero-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e5e7eb;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:999px;margin-bottom:12px}
+.c-home-hero h1{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}
+.c-home-hero p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.88);margin-bottom:18px}
+.c-hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.c-hero-btn{background:#ffffff;color:var(--bp);border:0;border-radius:6px;padding:10px 18px;font-size:13px;font-weight:700}
+.c-hero-btn-o{background:transparent;color:#ffffff;border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:10px 18px;font-size:13px;font-weight:600}
+.c-hero-cards{display:grid;grid-template-columns:repeat(2,170px);gap:12px;position:relative;z-index:1}
+.c-stat{background:rgba(255,255,255,.97);border-radius:8px;padding:14px 16px;color:#111827;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.c-stat .k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--bp);margin-bottom:4px}
+.c-stat .v{font-size:17px;font-weight:800;color:#111827}
+.c-stat small{display:block;font-size:11px;color:#6b7280;margin-top:3px;line-height:1.35}
+
+.c-section{padding:28px 40px 0}
+.c-section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.c-section-head h2{font-size:17px;font-weight:700;color:#111827;letter-spacing:-.01em}
+.c-section-head span{font-size:12px;font-weight:600;color:var(--bp);cursor:pointer}
+.c-featured{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c-item{border:1px solid #e5e7eb;border-radius:8px;padding:18px;background:#ffffff;display:flex;flex-direction:column;gap:8px;transition:border-color .15s ease,box-shadow .15s ease}
+.c-item:hover{border-color:var(--bp);box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.c-item .i-tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bp)}
+.c-item .i-name{font-size:14.5px;font-weight:700;color:#111827;line-height:1.35}
+.c-item .i-meta{font-size:12.5px;color:#4b5563;line-height:1.55}
+.c-item .i-act{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:600;color:var(--bp);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+
+.c-trust{margin:26px 40px 8px;padding:16px 20px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-size:12.5px;color:#4b5563}
+.c-trust div strong{display:block;color:#111827;font-size:13px;margin-bottom:3px}
+
+/* Account & DSR Layout */
+.ddf-acct{display:grid;grid-template-columns:250px 1fr;gap:32px;padding:12px 40px 48px}
+.ddf-side{border:1px solid #e5e7eb;border-radius:8px;align-self:start;background:#ffffff;overflow:hidden}
+.ddf-side .who{padding:16px;border-bottom:1px solid #e5e7eb;font-size:12.5px;color:#6b7280;background:#f9fafb}
+.ddf-side .who b{display:block;font-size:14px;color:#111827;margin-bottom:2px}
+.ddf-side a{display:block;padding:11px 16px;font-size:13px;color:#374151;border-left:3px solid transparent;cursor:pointer;text-decoration:none;font-weight:500}
+.ddf-side a:hover{background:#f9fafb;color:#111827}
+.ddf-side a.on{border-left-color:var(--bp);background:var(--bpt);color:var(--bp);font-weight:700}
+.ddf-title{font-size:24px;font-weight:800;color:#111827;margin-bottom:6px;letter-spacing:-.02em}
+.ddf-eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--bp);margin-bottom:6px;text-transform:uppercase}
+.ddf-sub{font-size:13.5px;color:#4b5563;line-height:1.6;max-width:720px}
+
+/* Footer */
+.ddf-foot{background:#f9fafb;border-top:1px solid #e5e7eb;padding:34px 40px 22px;font-size:12.5px;margin-top:28px}
+.ddf-foot .cols{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:24px}
+.ddf-foot h5{font-size:11.5px;font-weight:700;letter-spacing:.06em;margin-bottom:12px;color:#111827;text-transform:uppercase}
+.ddf-foot a{display:block;color:#4b5563;text-decoration:none;margin-bottom:8px;cursor:pointer}
+.ddf-foot a:hover{color:var(--bp)}
+.ddf-foot a.hl{color:var(--bp);font-weight:700}
+.ddf-foot .legal{margin-top:24px;border-top:1px solid #e5e7eb;padding-top:14px;color:#6b7280;font-size:11.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* Modal & Toasts */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.48);z-index:300;display:none;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:#ffffff;border-radius:10px;width:640px;max-width:94vw;max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal .mh{padding:18px 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:12px}
+.modal .mh h3{font-size:17px}
+.modal .mh .x{margin-left:auto;border:0;background:none;font-size:22px;color:#6b7280}
+.modal .mb{padding:20px 24px;font-size:13.5px;line-height:1.6}
+.modal .mf{padding:14px 24px;border-top:1px solid #e5e7eb;display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.modal.ddfm{font-family:Inter,sans-serif}
+.modal .mb h4{font-size:13px;margin:14px 0 6px}
+.modal .mb table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.modal .mb td,.modal .mb th{border:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}
+#toasts{position:fixed;bottom:18px;right:18px;z-index:400;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.toast{background:#111827;color:#ffffff;font-size:12.5px;padding:11px 14px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:380px;display:flex;gap:10px;align-items:center;animation:tin .25s ease}
+.toast.ddf{background:#ffffff;color:#111827;border-left:4px solid #15803d}
+@keyframes tin{from{transform:translateY(10px);opacity:0}}
+
+@media (max-width: 900px) {
+  .ddf-head,.ddf-nav,.ddf-crumb,.ddf-acct,.ddf-foot,.c-section{padding-left:16px;padding-right:16px}
+  .ddf-search,.ddf-nav{display:none}
+  .c-home-hero{flex-direction:column;align-items:stretch;padding:24px 16px}
+  .c-hero-copy{max-width:none}
+  .c-hero-cards{grid-template-columns:1fr 1fr}
+  .c-featured{grid-template-columns:1fr}
+  .c-trust{margin:20px 16px 4px;grid-template-columns:1fr}
+  .ddf-acct{grid-template-columns:1fr;gap:20px}
+  .ddf-foot .cols{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="portalRoot"></div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div id="toasts"></div>
+
+<script src="dsr.js"></script>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+}[c]));
+
+const ICON = {
+  user: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.5"/><path d="M5.5 18.5c1.6-2.5 4-3.5 6.5-3.5s4.9 1 6.5 3.5"/></svg>',
+  shield: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg>',
+  search: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+};
+
+const state = {
+  route: 'home',
+};
+
+function toast(html, cls = '', ms = 4200) {
+  const t = document.createElement('div');
+  t.className = 'toast ' + cls;
+  t.innerHTML = html;
+  const box = document.getElementById('toasts');
+  box.appendChild(t);
+  while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(() => t.remove(), ms);
+  return t;
+}
+
+function openModal(html, cls = '') {
+  const m = document.getElementById('modal');
+  m.className = 'modal ' + cls;
+  m.innerHTML = html;
+  document.getElementById('modalBg').classList.add('open');
+  m.querySelectorAll('[data-close]').forEach((b) => { b.onclick = closeModal; });
+}
+
+function closeModal() {
+  document.getElementById('modalBg').classList.remove('open');
+}
+
+document.getElementById('modalBg').addEventListener('click', (e) => {
+  if (e.target.id === 'modalBg') closeModal();
+});
+
+function getDsr() {
+  return window.DutroDsr || window.GmrDsr || null;
+}
+
+function getBrand() {
+  const d = getDsr();
+  return (d && d.getBrand && d.getBrand()) || null;
+}
+
+function getCompanyName() {
+  const B = getBrand();
+  const d = getDsr();
+  return (B && B.name) || (d && d.getCompanyName && d.getCompanyName()) || 'Demo Organization';
+}
+
+function getRightsTitle() {
+  const d = getDsr();
+  return (d && d.getPortalTitle && d.getPortalTitle()) || 'Your privacy rights';
+}
+
+function portalHeader() {
+  const B = getBrand();
+  const d = getDsr();
+  const langBar = d && d.renderBannerZone ? d.renderBannerZone('langbar', state.route) : '';
+  const topBanner = d && d.renderBannerZone ? d.renderBannerZone('bar', state.route) : '';
+  const heroBanner = d && d.renderBannerZone ? d.renderBannerZone('hero', state.route) : '';
+  const priStyle = B && B.primary ? ` style="background:${esc(B.primary)}"` : '';
+  const companyName = getCompanyName();
+  const logoChar = (B && B.logo) || esc(companyName.slice(0, 1).toUpperCase() || 'D');
+  const brandTag = (B && B.tag) || 'Customer & Employee Trust';
+  const rightsTitle = esc(getRightsTitle());
+
+  return `${topBanner}<div class="ddf-head">
+    <div class="ddf-logo" data-go="home">
+      <div class="ddf-emblem"${priStyle}>${esc(logoChar)}</div>
+      <div class="ddf-word"><b>${esc(companyName)}</b><span>${esc(brandTag)}</span></div>
+    </div>
+    <div class="ddf-search">Search products, services &amp; help topics...<span class="go">${ICON.search}</span></div>
+    <div class="ddf-icons">
+      <div data-go="dsr-rights">${ICON.shield}Privacy Rights</div>
+      <div id="acctBtn">${ICON.user}Account
+        <div class="ddf-acct-menu" id="acctMenu">
+          <a>Profile &amp; Preferences</a>
+          <a>Activity &amp; Subscriptions</a>
+          <a class="new" data-go="dsr-rights">${rightsTitle}</a>
+          <a data-go="dsr-requests">My privacy requests</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ddf-nav">
+    <div class="links">
+      <span data-go="home">Home</span>
+      <span>Products</span>
+      <span>Solutions</span>
+      <span data-go="dsr-rights">Privacy Centre</span>
+      <span data-go="dsr-requests">Track Requests</span>
+    </div>
+    <div class="ddf-cc" data-go="dsr-rights">Exercise Privacy Rights</div>
+  </div>${langBar}${heroBanner}`;
+}
+
+function portalHome() {
+  const d = getDsr();
+  const floatingBanner = d && d.renderBannerZone ? d.renderBannerZone('floating', state.route) : '';
+  const companyName = esc(getCompanyName());
+  const rightsTitle = esc(getRightsTitle());
+
+  return `${floatingBanner}<section class="c-home-hero">
+    <div class="c-hero-copy">
+      <div class="c-hero-pill">${companyName} · Trust &amp; Services</div>
+      <h1>Simple, transparent control over your personal data</h1>
+      <p>Browse ${companyName} services, manage communication preferences, or exercise your Data Principal rights under the Digital Personal Data Protection Act.</p>
+      <div class="c-hero-actions">
+        <button type="button" class="c-hero-btn" data-go="dsr-rights">${rightsTitle}</button>
+        <button type="button" class="c-hero-btn-o" data-go="dsr-requests">Track a Request</button>
+      </div>
+    </div>
+    <div class="c-hero-cards">
+      <div class="c-stat"><div class="k">Section 11</div><div class="v">Data Access</div><small>Request a summary of personal data &amp; processing activities.</small></div>
+      <div class="c-stat"><div class="k">Section 12</div><div class="v">Correction</div><small>Update or fix inaccurate personal details.</small></div>
+      <div class="c-stat"><div class="k">Section 12</div><div class="v">Erasure</div><small>Request deletion when data is no longer needed.</small></div>
+      <div class="c-stat"><div class="k">Live Sync</div><div class="v">Dutro Connected</div><small>Branding, forms &amp; SLAs reflect published settings.</small></div>
+    </div>
+  </section>
+  <section class="c-section">
+    <div class="c-section-head">
+      <h2>Account &amp; Privacy Services</h2>
+      <span data-go="dsr-rights">Open ${rightsTitle} →</span>
+    </div>
+    <div class="c-featured">
+      <article class="c-item">
+        <div class="i-tag">Transparency</div>
+        <div class="i-name">Personal Data Summary</div>
+        <div class="i-meta">Review categories of data processed across customer accounts, support tickets, and linked systems.</div>
+        <span class="i-act" data-go="dsr-rights">Request access →</span>
+      </article>
+      <article class="c-item">
+        <div class="i-tag">Accuracy &amp; Control</div>
+        <div class="i-name">Update &amp; Erasure Portal</div>
+        <div class="i-meta">Submit correction or erasure requests with customized intake fields configured by ${companyName}’s privacy office.</div>
+        <span class="i-act" data-go="dsr-rights">Manage my data →</span>
+      </article>
+      <article class="c-item">
+        <div class="i-tag">Real-Time Tracking</div>
+        <div class="i-name">Request Status &amp; Replies</div>
+        <div class="i-meta">Track statutory response deadlines, reply to clarification prompts, and view disclosures securely.</div>
+        <span class="i-act" data-go="dsr-requests">View my requests →</span>
+      </article>
+    </div>
+  </section>
+  <section class="c-trust">
+    <div><strong>Verified Identity Flow</strong>Authenticated session and OTP verification protect personal disclosures.</div>
+    <div><strong>Dynamic Portal Customization</strong>Changes published in Dutro appear automatically on this site.</div>
+    <div><strong>Clear Statutory Timelines</strong>Every request tracks SLA and reminder milestones configured for ${companyName}.</div>
+  </section>`;
+}
+
+function portalFooter() {
+  const B = getBrand();
+  const d = getDsr();
+  const companyName = esc(getCompanyName());
+  const sup = B && B.support ? `Privacy support: ${esc(B.support)}` : 'Privacy support configured in Dutro';
+  const floatingBanner = state.route !== 'home' && d && d.renderBannerZone
+    ? d.renderBannerZone('floating', state.route)
+    : '';
+  return `${floatingBanner}<div class="ddf-foot">
+    <div class="cols">
+      <div><h5>Platform</h5><a data-go="home">Overview</a><a>Services</a><a>Account</a></div>
+      <div><h5>Documentation</h5><a>Privacy Policy</a><a>Terms of Use</a><a>Security</a></div>
+      <div><h5>Support</h5><a>Help Centre</a><a>Contact Support</a></div>
+      <div>
+        <h5>Privacy Rights</h5>
+        <a class="hl" data-go="dsr-rights">Exercise your rights</a>
+        <a data-go="dsr-requests">Track my requests</a>
+        <p style="font-size:11px;color:#6b7280;margin-top:8px;line-height:1.5">${sup}</p>
+      </div>
+    </div>
+    <div class="legal">
+      <span>${companyName} · Connected Demo Website</span>
+      <span>Data Principal Rights powered by Dutro</span>
+    </div>
+  </div>`;
+}
+
+function renderApp() {
+  const B = getBrand();
+  if (B && B.primary) document.documentElement.style.setProperty('--bp', B.primary);
+  if (B && B.secondary) document.documentElement.style.setProperty('--bs', B.secondary);
+  document.title = `${getCompanyName()} · Privacy Rights Portal`;
+
+  const root = document.getElementById('portalRoot');
+  const d = getDsr();
+  const isDsr = Boolean(d && d.isDsrRoute(state.route));
+  if (!isDsr && d && d.stopPolling) {
+    d.stopPolling();
+  }
+  const body = isDsr ? d.render(state.route) : portalHome();
+  root.innerHTML = portalHeader() + body + portalFooter();
+
+  root.querySelectorAll('[data-go]').forEach((el) => {
+    el.onclick = (e) => {
+      e.stopPropagation();
+      goRoute(el.dataset.go);
+    };
+  });
+
+  const acctBtn = document.getElementById('acctBtn');
+  const acctMenu = document.getElementById('acctMenu');
+  if (acctBtn && acctMenu) {
+    acctBtn.onclick = (e) => {
+      e.stopPropagation();
+      acctMenu.classList.toggle('open');
+    };
+  }
+
+  if (d && d.wireGlobal) {
+    d.wireGlobal(root, { rerender: renderApp, goRoute, openModal, closeModal, toast });
+  }
+  if (isDsr && d && d.wire) {
+    d.wire(root, state.route, { rerender: renderApp, goRoute, openModal, closeModal, toast });
+  }
+}
+
+function goRoute(rt) {
+  state.route = rt || 'home';
+  const d = getDsr();
+  const isDsr = Boolean(d && d.isDsrRoute(state.route));
+  try {
+    if (isDsr) history.replaceState(null, '', location.pathname + location.search + '#' + state.route);
+    else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  } catch {}
+  renderApp();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', () => {
+  const m = document.getElementById('acctMenu');
+  if (m) m.classList.remove('open');
+});
+
+function applyDsrHash() {
+  const d = getDsr();
+  const h = (location.hash || '').replace(/^#/, '');
+  if (d && d.isDsrRoute(h)) {
+    state.route = h;
+  } else if (!h) {
+    state.route = 'home';
+  }
+  renderApp();
+}
+
+applyDsrHash();
+window.addEventListener('hashchange', applyDsrHash);
+</script>
+</body>
+</html>
