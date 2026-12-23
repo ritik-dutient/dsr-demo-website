@@ -1,0 +1,13 @@
+{
+  "name": "dsr-demo-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone static storefront and Data Principal Rights (DSR) demo website powered by Dutro",
+  "scripts": {
+    "predev": "node generate-env.js",
+    "dev": "npx --yes serve . -l 3001",
+    "prestart": "node generate-env.js",
+    "start": "npx --yes serve . -l 3001",
+    "build": "node generate-env.js"
+  }
+}

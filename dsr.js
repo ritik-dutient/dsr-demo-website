@@ -1,19 +1,14 @@
 /* ============================================================================
    Dutro Multi-Company — Live Data Principal Rights (DSR) Module
-   Calls dpo-assistant-ingestor /api/public/dsar/* API (or /api/public/dsar-dev/*
-   when ?env=dev is active on hosted deployments) with credentials:'include'
-   (dsar_session_customer HttpOnly cookie).
-   - Automatically targets http(s)://<hostname>:8090 when served locally.
+   Calls dpo-assistant-ingestor /api/public/dsar/* API with
+   credentials:'include' (dsar_session_customer HttpOnly cookie).
+   - Configured strictly via DSAR_BACKEND_URL and DSAR_COMPANY_NAME env vars.
    - Syncs live Branding, Banners, Portal Layout, Dynamic Intake Forms,
      SLAs, and Email settings from GET /api/public/dsar/portal-config.
    ============================================================================ */
 (function () {
   'use strict';
 
-  const STORAGE_API_KEY = 'dutro-dsr-api-base';
-  const STORAGE_COMPANY_KEY = 'dutro-dsr-company-id';
-  const STORAGE_ENV_KEY = 'dutro-dsr-env';
-  const GMR_COMPANY_ID = 'b91bb949-4f51-407a-b122-c4b3e61951c1';
   const POLL_MS = 5000;
   const CHAT_POLL_MS = 4000;
   const MAX_EVIDENCE_BYTES = 2 * 1024 * 1024;
@@ -82,66 +77,27 @@
     );
   }
 
-  function resolveTargetEnv() {
-    try {
-      const envParam = new URLSearchParams(location.search).get('env');
-      if (envParam) {
-        const clean = envParam.trim().toLowerCase();
-        if (clean === 'dev' || clean === 'stage') {
-          sessionStorage.setItem(STORAGE_ENV_KEY, clean);
-          return clean;
-        }
-      }
-      const saved = sessionStorage.getItem(STORAGE_ENV_KEY);
-      if (saved === 'dev' || saved === 'stage') return saved;
-    } catch {
-      /* ignore storage errors */
-    }
-    return 'stage';
+  function getEnvConfig() {
+    return (typeof window !== 'undefined' && window.__DUTRO_DSAR_CONFIG__) || {};
+  }
+
+  function getConfiguredCompanyName() {
+    const cfg = getEnvConfig();
+    return typeof cfg.companyName === 'string' ? cfg.companyName.trim() : '';
+  }
+
+  function isVercelHost() {
+    return /\.vercel\.app$/i.test(location.hostname || '');
   }
 
   function resolveApiBase() {
-    try {
-      const qs = new URLSearchParams(location.search);
-      const override = qs.get('dsarApi');
-      if (override !== null) {
-        const clean = override.trim().replace(/\/$/, '');
-        sessionStorage.setItem(STORAGE_API_KEY, clean);
-        return clean;
-      }
-      const saved = sessionStorage.getItem(STORAGE_API_KEY);
-      if (saved) return saved;
-    } catch {
-      /* ignore storage errors */
-    }
-    const explicitBase =
-      (typeof window.__DUTRO_DSAR_API_BASE__ === 'string' && window.__DUTRO_DSAR_API_BASE__.trim())
-      || (typeof window.__GMR_DSAR_API_BASE__ === 'string' && window.__GMR_DSAR_API_BASE__.trim())
-      || '';
-    if (explicitBase) {
-      return explicitBase.replace(/\/$/, '');
-    }
-    if (isLocalHost()) {
-      const proto = location.protocol === 'file:' ? 'http:' : location.protocol;
-      const host = location.hostname || 'localhost';
-      return `${proto}//${host}:8090`;
-    }
-    // Hosted deployments use same-origin Vercel rewrites (/api/public/dsar/* -> stage,
-    // /api/public/dsar-dev/* -> dev) so SameSite=Lax session cookies work seamlessly.
-    return '';
-  }
-
-  function getInitialCompanyId() {
-    try {
-      const qsId = (new URLSearchParams(location.search).get('companyId') || '').trim();
-      if (qsId) {
-        localStorage.setItem(STORAGE_COMPANY_KEY, qsId);
-        return qsId;
-      }
-      return (localStorage.getItem(STORAGE_COMPANY_KEY) || '').trim();
-    } catch {
+    if (isVercelHost()) {
+      // On Vercel deployments, same-origin /api/public/dsar/[...path].js proxies
+      // requests to process.env.DSAR_BACKEND_URL so SameSite=Lax cookies stay first-party.
       return '';
     }
+    const cfg = getEnvConfig();
+    return typeof cfg.backendUrl === 'string' ? cfg.backendUrl.trim().replace(/\/+$/, '') : '';
   }
 
   const state = {
@@ -164,8 +120,8 @@
       bypassToken: '',
     },
     companies: [],
-    companyId: getInitialCompanyId(),
-    companyName: '',
+    companyId: '',
+    companyName: getConfiguredCompanyName(),
     portalConfig: null,
     portalConfigSig: '',
     portalConfigVersion: 1,
@@ -219,10 +175,10 @@
 
   async function api(path, opts) {
     const base = resolveApiBase();
-    const effectivePath = !base && resolveTargetEnv() === 'dev' && path.startsWith('/api/public/dsar/')
-      ? `/api/public/dsar-dev/${path.slice('/api/public/dsar/'.length)}`
-      : path;
-    const url = `${base}${effectivePath}`;
+    if (!base && !isVercelHost()) {
+      throw new Error('DSAR_BACKEND_URL is not configured. Set DSAR_BACKEND_URL in env / .env and rebuild.');
+    }
+    const url = `${base}${path}`;
     let res;
     try {
       res = await fetch(url, {
@@ -231,9 +187,7 @@
         ...(opts || {}),
       });
     } catch {
-      throw new Error(
-        `Cannot reach DSR backend at ${base || location.origin}. Start dpo-assistant-ingestor (default http://localhost:8090) or pass ?dsarApi=<url>.`,
-      );
+      throw new Error(`Cannot reach DSR backend at ${base || location.origin}.`);
     }
     if (res.status === 204) return null;
     const text = await res.text();
@@ -255,22 +209,14 @@
 
   function pickDefaultCompany(companies) {
     if (!companies || !companies.length) return '';
-    try {
-      const qsId = new URLSearchParams(location.search).get('companyId');
-      if (qsId && companies.some((c) => c.id === qsId)) return qsId;
-    } catch {
-      /* ignore */
+    const configuredName = getConfiguredCompanyName();
+    if (configuredName) {
+      const match = companies.find(
+        (c) => (c.name || '').trim().toLowerCase() === configuredName.toLowerCase(),
+      );
+      if (match) return match.id;
     }
-    try {
-      const saved = localStorage.getItem(STORAGE_COMPANY_KEY);
-      if (saved && companies.some((c) => c.id === saved)) return saved;
-    } catch {
-      /* ignore */
-    }
-    const nonGmr = companies.find(
-      (c) => c.id !== GMR_COMPANY_ID && !/gmr\s+consent\s+sandbox/i.test(c.name || ''),
-    );
-    return (nonGmr || companies[0]).id;
+    return companies[0].id;
   }
 
   function selectedCompany() {
@@ -288,7 +234,13 @@
 
   async function loadPortalConfig(forceRender) {
     try {
-      const qs = state.companyId ? `?companyId=${encodeURIComponent(state.companyId)}` : '';
+      const configuredName = getConfiguredCompanyName();
+      let qs = '';
+      if (state.companyId) {
+        qs = `?companyId=${encodeURIComponent(state.companyId)}`;
+      } else if (configuredName) {
+        qs = `?companyName=${encodeURIComponent(configuredName)}`;
+      }
       const payload = await api(`/api/public/dsar/portal-config${qs}`);
       if (!payload || !payload.published) return;
       if (!state.companyId && payload.companyId) {
@@ -364,9 +316,6 @@
       state.companies = coRes.companies || [];
       if (!state.companyId || !state.companies.some((c) => c.id === state.companyId)) {
         state.companyId = pickDefaultCompany(state.companies);
-        if (state.companyId) {
-          try { localStorage.setItem(STORAGE_COMPANY_KEY, state.companyId); } catch {}
-        }
       }
       await Promise.all([
         loadNominationDrive(state.companyId),
@@ -593,7 +542,7 @@
     const isReg = state.authTab === 'register';
     const localHint = isLocalHost()
       ? `<div class="dsr-dev-hint">
-          <span><b>Local dev tip:</b> Seeded customer <code>ritek@dutientlabs.ai</code> / <code>12345678</code> (OTP bypassed) · API <code>${esc(resolveApiBase())}</code></span>
+          <span><b>Local dev tip:</b> Seeded customer <code>ritek@dutientlabs.ai</code> / <code>12345678</code> (OTP bypassed) · API <code>${esc(resolveApiBase() || 'Vercel proxy')}</code></span>
           <button type="button" class="dsr-link-btn" id="dsrFillSeed">Fill seeded credentials</button>
         </div>`
       : '';
@@ -1182,7 +1131,6 @@
     if (coSel) {
       coSel.onchange = async () => {
         state.companyId = coSel.value;
-        try { localStorage.setItem(STORAGE_COMPANY_KEY, state.companyId); } catch {}
         await Promise.all([
           loadNominationDrive(state.companyId),
           loadPortalConfig(true),
@@ -1665,12 +1613,16 @@
     getBrand() {
       return (state.portalConfig && state.portalConfig.brand) || null;
     },
+    getConfiguredCompanyName() {
+      return getConfiguredCompanyName();
+    },
     getCompanyName() {
       const selected = selectedCompany();
       return (
         state.companyName
         || (state.portalConfig && state.portalConfig.brand && state.portalConfig.brand.name)
         || (selected && selected.name)
+        || getConfiguredCompanyName()
         || 'Demo Portal'
       );
     },

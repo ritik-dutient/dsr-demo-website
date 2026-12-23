@@ -160,6 +160,7 @@ input,select,textarea{font-family:inherit}
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
 <div id="toasts"></div>
 
+<script src="env-config.js"></script>
 <script src="dsr.js"></script>
 <script>
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
@@ -234,7 +235,11 @@ function getBrand() {
 function getCompanyName() {
   const B = getBrand();
   const d = getDsr();
-  const raw = (B && B.name) || (d && d.getCompanyName && d.getCompanyName()) || '';
+  const raw =
+    (B && B.name)
+    || (d && d.getCompanyName && d.getCompanyName())
+    || (d && d.getConfiguredCompanyName && d.getConfiguredCompanyName())
+    || '';
   if (!raw || /^demo portal$/i.test(raw)) return 'Northstar Market';
   return raw;
 }
