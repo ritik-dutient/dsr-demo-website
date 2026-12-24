@@ -533,7 +533,7 @@
     const f = state.authForm;
     const isReg = state.authTab === 'register';
     const localHint = `<div class="dsr-dev-hint">
-      <span><b>Demo account:</b> <code>ritek@dutientlabs.ai</code> / <code>12345678</code> (OTP bypassed)</span>
+      <span><b>Demo account:</b> <code>john@abc.com</code> / <code>12345678</code> (OTP bypassed)</span>
       <button type="button" class="dsr-link-btn" id="dsrFillSeed">Fill demo credentials</button>
     </div>`;
 
@@ -1180,7 +1180,7 @@
     if (seedBtn) {
       seedBtn.onclick = () => {
         state.authTab = 'login';
-        state.authForm.email = 'ritek@dutientlabs.ai';
+        state.authForm.email = 'john@abc.com';
         state.authForm.password = '12345678';
         state.error = '';
         rerender();
