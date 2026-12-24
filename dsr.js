@@ -69,14 +69,6 @@
       "'": '&#39;',
     }[c]));
 
-  function isLocalHost() {
-    return (
-      location.hostname === 'localhost'
-      || location.hostname === '127.0.0.1'
-      || location.protocol === 'file:'
-    );
-  }
-
   function getEnvConfig() {
     return (typeof window !== 'undefined' && window.__DUTRO_DSAR_CONFIG__) || {};
   }
@@ -540,12 +532,10 @@
   function renderAuthGate() {
     const f = state.authForm;
     const isReg = state.authTab === 'register';
-    const localHint = isLocalHost()
-      ? `<div class="dsr-dev-hint">
-          <span><b>Local dev tip:</b> Seeded customer <code>ritek@dutientlabs.ai</code> / <code>12345678</code> (OTP bypassed) · API <code>${esc(resolveApiBase() || 'Vercel proxy')}</code></span>
-          <button type="button" class="dsr-link-btn" id="dsrFillSeed">Fill seeded credentials</button>
-        </div>`
-      : '';
+    const localHint = `<div class="dsr-dev-hint">
+      <span><b>Demo account:</b> <code>ritek@dutientlabs.ai</code> / <code>12345678</code> (OTP bypassed)</span>
+      <button type="button" class="dsr-link-btn" id="dsrFillSeed">Fill demo credentials</button>
+    </div>`;
 
     if (state.authStep === 'otp') {
       return `<div class="dsr-auth-card">
